@@ -1,0 +1,80 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      este es mi "Login"
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-title class="main-title">SkeletonAPP de Lis</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<div id="container">
+  <p class="top-subtitle">Aquí comienza todo</p>
+
+  <form #loginForm="ngForm" class="login-form">
+    <h2 class="welcome-text">Bienvenido!</h2>
+
+    <ion-list lines="full">
+      <ion-item class="custom-item">
+        <ion-input
+          labelPlacement="stacked"
+          label="Usuario"
+          placeholder="Ingresar nombre de usuario"
+          type="text"
+          name="usuario"
+          required
+          minlength="3"
+          maxlength="8"
+          pattern="[A-Za-z0-9]+"
+          autocomplete="username"
+          [(ngModel)]="user.usuario"
+          #usuario="ngModel"
+        ></ion-input>
+      </ion-item>
+      
+      <div *ngIf="usuario.invalid && (usuario.dirty || usuario.touched)" class="error-messages">
+        <p *ngIf="usuario.errors?.['required']">El usuario es obligatorio.</p>
+        <p *ngIf="usuario.errors?.['minlength']">Debe tener al menos 3 caracteres.</p>
+        <p *ngIf="usuario.errors?.['maxlength']">Máximo 8 caracteres.</p>
+        <p *ngIf="usuario.errors?.['pattern']">Solo se permiten letras y números.</p>
+      </div>
+
+      <ion-item class="custom-item">
+        <ion-input
+          labelPlacement="stacked"
+          label="Password"
+          placeholder="Ingresar contraseña"
+          type="password"
+          name="password"
+          required
+          minlength="4"
+          maxlength="4"
+          pattern="[0-9]{4}"
+          inputmode="numeric"
+          autocomplete="current-password"
+          [(ngModel)]="user.password"
+          #password="ngModel"
+        ></ion-input>
+      </ion-item>
+      
+      <div *ngIf="password.invalid && (password.dirty || password.touched)" class="error-messages">
+        <p *ngIf="password.errors?.['required']">La contraseña es obligatoria.</p>
+        <p *ngIf="password.errors?.['minlength'] || password.errors?.['maxlength']">Debe tener exactamente 4 dígitos.</p>
+        <p *ngIf="password.errors?.['pattern']">Solo se permiten números.</p>
+      </div>
+    </ion-list>
+
+    <div class="button-container">
+      <ion-button fill="outline" class="btn-ingresar" [disabled]="loginForm.invalid" (click)="ingresar()">
+        Ingresar
+      </ion-button>
+    </div>
+
+  </form>
+</div>

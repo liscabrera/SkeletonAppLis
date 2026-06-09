@@ -1,0 +1,116 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+ion-header {
+  box-shadow: none !important;
+  border-bottom: none !important;
+  
+  ion-toolbar {
+    --background: transparent;
+    --border-style: none;
+    padding-top: 20px;
+  }
+}
+
+/* Título Principal */
+.main-title {
+  font-size: 2rem;
+  font-weight: 500;
+  color: #000000;
+  text-align: center;
+}
+
+#container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* debajo del título principal */
+.top-subtitle {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #333333;
+  margin-top: -5px;
+  margin-bottom: auto; 
+}
+
+/* Formulario contenedor */
+.login-form {
+  margin-bottom: auto; 
+}
+
+/* Bienvenido!  */
+.welcome-text {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: #000000;
+  margin-bottom: 32px;
+}
+
+ion-list {
+  background: transparent !important;
+  margin-bottom: 24px;
+}
+
+ion-item.custom-item {
+  --background: transparent;
+  --padding-start: 0px;
+  --inner-padding-end: 0px;
+  --highlight-background: #000000; 
+  margin-bottom: 16px;
+
+  ion-input {
+    font-size: 0.95rem;
+    
+    /* Estilo del Label Usuario/Password */
+    ::part(label) {
+      font-weight: 500;
+      color: #000000 !important;
+      margin-bottom: 6px;
+    }
+  }
+}
+
+/* Mensajes de error */
+.error-messages {
+  color: #e74c3c;
+  font-size: 0.8rem;
+  margin-top: -10px;
+  margin-bottom: 10px;
+  padding-left: 0;
+}
+
+/* Contenedor del Botón */
+.button-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 24px;
+  border-color: #000000;
+  color: #a382e5;
+  background:transparent;
+}
+
+/* Botón "Ingresar" */
+.btn-ingresar {
+  width: 100%;
+  max-width: 280px;
+  --border-color: #000000;
+  --border-width: 1px;
+  --border-style: solid;
+  --color: #000000;
+  --background: transparent;
+  font-weight: 400;
+  text-transform: none;
+}

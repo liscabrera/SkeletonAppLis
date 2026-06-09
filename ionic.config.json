@@ -1,0 +1,7 @@
+{
+  "name": "SkeletonAppLis",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

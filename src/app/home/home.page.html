@@ -1,0 +1,80 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title class="page-title">
+      este es mi "Home"
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="home-content">
+    <div class="welcome-box">
+      <p>Bienvenido/a: <strong>{{ data?.usuario }}</strong></p>
+      <ion-button fill="clear" size="small" (click)="cerrarSesion()">Cerrar sesion</ion-button>
+    </div>
+
+
+
+    <ion-card class="home-card">
+      <ion-card-header>
+        <ion-card-subtitle>Datos personales</ion-card-subtitle>
+        <ion-card-title>Información</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="form-card">
+          <ion-item [class.slide-right]="animateNombre">
+            <ion-label position="stacked">Nombre</ion-label>
+            <ion-input
+              placeholder="Ingresa tu nombre"
+              [(ngModel)]="nombre"
+              name="nombre"
+            ></ion-input>
+          </ion-item>
+
+          <ion-item [class.slide-right]="animateApellido">
+            <ion-label position="stacked">Apellido</ion-label>
+            <ion-input
+              placeholder="Ingresa tu apellido"
+              [(ngModel)]="apellido"
+              name="apellido"
+            ></ion-input>
+          </ion-item>
+
+          <ion-item class="input-animate">
+            <ion-label position="stacked">Nivel de educacion</ion-label>
+            <ion-input
+              placeholder="Ej. Colegio, Universitario"
+              [(ngModel)]="nivelEducacion"
+              name="nivelEducacion"
+            ></ion-input>
+          </ion-item>
+
+          <div class="material-date-field input-animate">
+            <mat-form-field appearance="fill" class="full-width">
+              <mat-label>Fecha de nacimiento</mat-label>
+              <input
+                matInput
+                [matDatepicker]="picker"
+                [(ngModel)]="fechaNacimiento"
+                name="fechaNacimiento"
+                placeholder="Selecciona una fecha"
+              />
+              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+          </div>
+
+          <div class="button-row">
+            <ion-button fill="outline" color="medium" (click)="limpiar()">
+              Limpiar
+            </ion-button>
+            <ion-button color="primary" (click)="mostrar()">
+              Mostrar
+            </ion-button>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
